@@ -86,6 +86,7 @@ class _CouponFieldState extends State<CouponField> {
               hintText: 'Código de cupón',
               helperText: _error == null ? 'Prueba con PIZZAGO10' : null,
               errorText: _error,
+              errorMaxLines: 2,
             ),
           ),
         ),

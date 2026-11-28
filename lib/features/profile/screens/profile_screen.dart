@@ -194,7 +194,7 @@ class ProfileScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'PizzaGo 1.3.1',
+              'PizzaGo 1.3.2',
               textAlign: TextAlign.center,
               style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
