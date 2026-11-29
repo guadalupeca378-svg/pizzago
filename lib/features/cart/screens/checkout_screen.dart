@@ -43,6 +43,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final lookup = context.read<AddressLookupService?>();
     final gps = context.read<LocationService>();
+    // Un aviso viejo (con botón Ajustes no se cierra solo) ya no aplica.
+    messenger.clearSnackBars();
     setState(() => _locating = true);
     try {
       final location = await gps.current();

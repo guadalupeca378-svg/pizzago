@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/delivery_location.dart';
@@ -30,10 +31,15 @@ class NominatimAddressService implements AddressLookupService {
     'accept-language': 'es',
   });
 
+  /// La política de Nominatim rechaza (403) el agente genérico de Dart: fuera
+  /// del navegador la aplicación se identifica. En web el navegador pone el
+  /// suyo y no deja cambiarlo.
+  static const _headers = kIsWeb ? <String, String>{} : {'User-Agent': 'PizzaGo/1.4 (+https://pizzago-874f4.web.app)'};
+
   @override
   Future<String?> addressFor(DeliveryLocation location) async {
     try {
-      final res = await _client.get(urlFor(location)).timeout(timeout);
+      final res = await _client.get(urlFor(location), headers: _headers).timeout(timeout);
       if (res.statusCode != 200) return null;
       final body = jsonDecode(utf8.decode(res.bodyBytes));
       if (body is! Map || body['address'] is! Map) return null;
