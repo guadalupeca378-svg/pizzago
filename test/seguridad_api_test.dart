@@ -73,6 +73,18 @@ void main() {
       expect(await service.addressFor(punto), 'Calle 60 #491, Centro, Mérida');
     });
 
+    test('en Android se identifica como PizzaGo, como pide la política de Nominatim', () async {
+      String? agente;
+      final service = NominatimAddressService(
+        client: MockClient((req) async {
+          agente = req.headers['User-Agent'];
+          return http.Response('{}', 200);
+        }),
+      );
+      await service.addressFor(punto);
+      expect(agente, startsWith('PizzaGo/'));
+    });
+
     test('sin respuesta válida devuelve null y no rompe el pago', () async {
       final caido = NominatimAddressService(client: MockClient((_) async => http.Response('', 503)));
       expect(await caido.addressFor(punto), isNull);

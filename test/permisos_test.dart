@@ -25,7 +25,7 @@ class _Menu implements MenuRepository {
 class _Gps implements LocationService {
   _Gps({this.error});
 
-  final LocationException? error;
+  LocationException? error;
   final abiertos = <LocationFix>[];
   int pedidos = 0;
 
@@ -115,5 +115,12 @@ void main() {
     await tester.pump();
 
     expect(gps.abiertos, [LocationFix.appSettings]);
+
+    // De vuelta de Ajustes con el permiso dado, el aviso viejo se quita.
+    gps.error = null;
+    await tester.tap(find.text('Usar mi ubicación'));
+    await tester.pumpAndSettle();
+    expect(find.text('El permiso de ubicación está bloqueado.'), findsNothing);
+    expect(find.text('GPS: 18.64560, -91.82510 (±12 m)'), findsOneWidget);
   });
 }
