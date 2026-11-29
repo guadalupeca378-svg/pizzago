@@ -11,6 +11,15 @@
     ],
     "headers": [
       {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Permissions-Policy",
+            "value": "geolocation=(self), camera=(), microphone=(), payment=(), usb=(), serial=(), hid=(), midi=()"
+          }
+        ]
+      },
+      {
         "source": "**/*.@(js|wasm|json|otf|ttf|png|jpg)",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
       },

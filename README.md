@@ -35,6 +35,25 @@ Flutter y Material 3 y publicada en Firebase Hosting.
 - Todo viaja por HTTPS (Firebase Hosting). La llave de servicio queda fuera
   del repositorio (`.gitignore`).
 
+## Permisos
+
+La aplicación pide solo lo que usa, y cada permiso en el momento en que
+hace falta, nunca al abrirla.
+
+| Permiso | Plataforma | Para qué | Si se niega |
+| --- | --- | --- | --- |
+| Ubicación precisa y aproximada (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`) | Android | Botón **Usar mi ubicación** en el pago | La dirección se escribe a mano; si quedó bloqueado, el aviso trae el botón **Ajustes** |
+| `NSLocationWhenInUseUsageDescription` | iOS | El mismo botón; el texto es el que ve el cliente | Igual que en Android |
+| Geolocalización del navegador | Web | El mismo botón | La dirección se escribe a mano |
+| Notificaciones del navegador | Web | Estado del pedido y promociones (tarjeta del perfil) | La aplicación sigue igual, sin avisos |
+| Internet (`INTERNET`) | Android | Firebase y OpenStreetMap | Permiso normal: Android lo concede al instalar |
+
+- `POST_NOTIFICATIONS` lo agrega Cloud Messaging, pero en Android todavía no
+  se envían notificaciones: se quita en el manifiesto con `tools:node="remove"`.
+- En web, la cabecera `Permissions-Policy` de `firebase.json` deja la
+  ubicación solo al propio sitio y bloquea cámara, micrófono, pagos, USB,
+  puertos serie, HID y MIDI, que la aplicación no usa.
+
 ## Ejecutar
 
 ```bash
@@ -127,6 +146,7 @@ ningún repositorio.
 npm run seed:dry    # valida menu.json sin conectarse
 npm run seed        # sube el menú a Firestore (colecciones pizzas y extras)
 npm run reglas      # publica firestore.rules
+npm run prueba:reglas  # prueba las reglas publicadas con dos cuentas temporales
 npm run render      # genera las vistas del servidor en build/web/menu/
 npm run promo -- --titulo "2x1 los martes" --texto "Pide dos y paga una."
 ```
