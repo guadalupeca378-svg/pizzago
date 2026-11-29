@@ -79,6 +79,22 @@ Firebase corre `npm --prefix firebase-admin-setup run render` y genera las
 vistas del servidor. Al cambiar la aplicación, sube el nombre de la caché en
 `web/sw.js`.
 
+### Tiendas
+
+| Tienda | Archivo | Cómo se genera |
+|---|---|---|
+| Google Play | `.aab` firmado | `flutter build appbundle --release` |
+| Microsoft Store | `.msixbundle` | PWABuilder a partir de la PWA publicada |
+| App Store | `.ipa` | `flutter build ipa --release` (solo en una Mac con Xcode) |
+
+El identificador en Android e iOS es `com.pizzago.app`. Para firmar el build de
+Android hace falta `android/key.properties` y `android/upload-keystore.jks`,
+que no se suben al repositorio (sin ellos se firma con la llave de depuración).
+`key.properties` lleva `storePassword`, `keyPassword`, `keyAlias=upload` y
+`storeFile=upload-keystore.jks`. Guarda una copia de los dos fuera de la
+computadora: con Play App Signing, si se pierde la llave de subida se pide
+otra a Google, pero el trámite tarda días.
+
 ## Pruebas
 
 ```bash
