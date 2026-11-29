@@ -42,9 +42,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Future<void> _useMyLocation() async {
     final messenger = ScaffoldMessenger.of(context);
     final lookup = context.read<AddressLookupService?>();
+    final gps = context.read<LocationService>();
     setState(() => _locating = true);
     try {
-      final location = await context.read<LocationService>().current();
+      final location = await gps.current();
       if (!mounted) return;
       setState(() => _location = location);
       final found = await lookup?.addressFor(location);
@@ -61,7 +62,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         ),
       );
     } on LocationException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+      final fix = e.fix;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(e.message),
+          action: fix == null ? null : SnackBarAction(label: 'Ajustes', onPressed: () => gps.openSettings(fix)),
+        ),
+      );
     } catch (e) {
       messenger.showSnackBar(const SnackBar(content: Text('Tu dispositivo no pudo darnos la ubicación.')));
     } finally {

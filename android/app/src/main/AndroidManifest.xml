@@ -1,4 +1,14 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Permisos de PizzaGo (justificación en el README, sección Permisos). -->
+    <!-- Red: menú, cuentas y pedidos en Firebase; dirección con OpenStreetMap. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Ubicación solo con la app abierta, al tocar "Usar mi ubicación" en el pago. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <!-- Cloud Messaging lo agrega, pero en Android la app todavía no envía
+         notificaciones: se quita para no pedir un permiso que no se usa. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove"/>
     <application
         android:label="PizzaGo"
         android:name="${applicationName}"
